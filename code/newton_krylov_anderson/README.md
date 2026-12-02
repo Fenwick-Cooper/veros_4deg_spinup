@@ -1,6 +1,6 @@
 # Newton–Krylov and Anderson acceleration compared with leap-and-settle
 
-The scripts in this directory produce the results of `Description/method_comparison.pdf`.
+The scripts in this directory produce the results of `Description/competition/method_comparison.pdf`.
 They compare our spin-up method, **leap-and-settle**, with Anderson acceleration and
 Newton–Krylov, in model days and in wall-clock time, to the competition criterion and to the
 spun-up state.
@@ -13,7 +13,7 @@ Leap-and-settle works in rounds:
 - **settle:** Veros runs for a few days, which brings the circulation, the turbulent energies
   and the fast modes back into line with the model before the next leap.
 
-It is described in detail in `Description/coupled_spinup.pdf`. The competition and
+It is described in detail in `Description/competition/coupled_spinup.pdf`. The competition and
 equilibrium spin-ups of this repository (`competition_spin-up.py`, `equilibrium_spin-up.py`)
 are its configurations L3 and L2.
 
@@ -45,8 +45,8 @@ repository root.
 1. **The 2000-year reference run**, if it is not there already (about 6 hours):
 
    ```bash
-   python code/run_2000yr_reference.py
-   python code/analyse_2000yr_reference.py
+   python code/reference/run_2000yr_reference.py
+   python code/reference/analyse_2000yr_reference.py
    ```
 
 2. **Every run, the timings and the table** (about 5 hours; nothing else should run on the

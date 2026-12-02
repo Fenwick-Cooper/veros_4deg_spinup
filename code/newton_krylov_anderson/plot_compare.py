@@ -6,7 +6,7 @@ conventional_curve.py), both in RESULTS_DIR (data/intermediate/newton_krylov_and
 times: each method's harness time plus its start-up (startup_s.json, from startup_times.py), and for
 conventional Veros the measured full time of a 3714-day run (conventional_timing.jsonl,
 output off as in the method runs) extended at the measured seconds per day. Writes
-data/plots/comparison.png, or with --description the figure of Description/method_comparison.tex
+data/plots/comparison.png, or with --description the figure of Description/competition/method_comparison.tex
 into Description/. Needs matplotlib, not Veros.
 
     python code/newton_krylov_anderson/plot_compare.py
@@ -24,7 +24,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from nka_paths import DESCRIPTION_DIR, PLOTS_DIR  # noqa: E402
+from nka_paths import COMPETITION_PLOTS_DIR, PLOTS_DIR  # noqa: E402
 from nka_paths import RESULTS_DIR as RESULTS  # noqa: E402
 
 
@@ -92,7 +92,7 @@ def main(args):
     axes[1].set_title("against wall-clock time")
     axes[1].legend(fontsize=8, loc="lower left", title="dots: competition criterion met", title_fontsize=8)
     fig.tight_layout()
-    out_dir = DESCRIPTION_DIR if args.description else PLOTS_DIR
+    out_dir = COMPETITION_PLOTS_DIR if args.description else PLOTS_DIR
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, args.out)
     fig.savefig(out, dpi=150)

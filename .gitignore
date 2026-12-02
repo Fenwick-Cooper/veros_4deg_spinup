@@ -5,7 +5,12 @@
 /data/veros_restart/*
 /data/plots/*
 !/data/*/.gitkeep
-/Description/*.png
+# figures for the competition documents (build with TEXINPUTS=plots//: in Description/competition)
+/Description/competition/plots/*
+!/Description/competition/plots/.gitkeep
+# only the .tex of documents is committed; the PDFs of the submitted entry are kept, final
+/Description/**/*.pdf
+!/Description/competition/*.pdf
 __pycache__/
 # LaTeX intermediate files
 *.aux
@@ -15,3 +20,4 @@ __pycache__/
 *.synctex.gz
 .DS_Store
 .claude/
+veros_path.txt

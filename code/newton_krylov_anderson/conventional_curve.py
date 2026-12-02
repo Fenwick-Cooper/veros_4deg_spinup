@@ -3,7 +3,7 @@
 RMS(T - T_2000) of conventional Veros from Init_state, for the comparison figure and table:
 every 30 days for the first --years years (default 200), from a conventional Veros run made
 here, then every 10 years from the 2000-year reference run (analysis.npz, from
-code/analyse_2000yr_reference.py). The run here is the same integration as the reference
+code/reference/analyse_2000yr_reference.py). The run here is the same integration as the reference
 run (same model, same start), only sampled more often; at years 0, 10 and 100 it agrees with
 analysis.npz to about 1e-9 degC, which the script prints as a check.
 

@@ -1,11 +1,11 @@
 #!/bin/zsh
-# Every run behind Description/method_comparison.tex, one after another (never in parallel,
+# Every run behind Description/competition/method_comparison.tex, one after another (never in parallel,
 # so that wall-clock times are comparable). Run from the repository root:
 #
 #     code/newton_krylov_anderson/run_all.sh
 #
-# Takes about 5 hours. Needs the 2000-year reference run (code/run_2000yr_reference.py and
-# code/analyse_2000yr_reference.py) to have been made first. Set VEROS_PYTHON to the Python
+# Takes about 5 hours. Needs the 2000-year reference run (code/reference/run_2000yr_reference.py and
+# code/reference/analyse_2000yr_reference.py) to have been made first. Set VEROS_PYTHON to the Python
 # of the environment in which Veros is installed if it is not the `python` on the path.
 # Output: data/intermediate/newton_krylov_anderson/ (<tag>.log, <tag>.csv, summary.jsonl,
 # run_all.log, the timing files, conventional_curve.npz, comparison.md).

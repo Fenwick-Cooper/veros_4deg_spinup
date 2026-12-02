@@ -9,8 +9,8 @@ repository's modules (global_4deg_no_cycle, patch_state, spinup_from_init, ...).
 
 Inputs read: the competition's files (data/input/) and the 2000-year reference run
 (T_2000 = data/veros_restart/reference_2000yr/reference_y2000.restart.h5 and
-data/intermediate/reference_2000yr/analysis.npz, from code/run_2000yr_reference.py and
-code/analyse_2000yr_reference.py).
+data/intermediate/reference_2000yr/analysis.npz, from code/reference/run_2000yr_reference.py and
+code/reference/analyse_2000yr_reference.py).
 """
 
 import os
@@ -22,7 +22,7 @@ if CODE_DIR not in sys.path:
     sys.path.insert(0, CODE_DIR)
 
 from paths import (  # noqa: E402,F401
-    DESCRIPTION_DIR,
+    COMPETITION_PLOTS_DIR,
     INIT_FILE,
     INTERMEDIATE_DIR,
     PLOTS_DIR,

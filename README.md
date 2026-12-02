@@ -1,5 +1,11 @@
 # Veros 4° ocean spin-up
 
+> **Development branch `matrix-free`.** The version submitted to the spin-up competition is on
+> `main` (tag `competition-entry`) and is not changed. This branch continues the work towards a
+> matrix-free method for higher-resolution models. The competition documents are kept, final,
+> in `Description/competition/` and the competition scripts in `code/competition/`; the text
+> below describes the submitted entry.
+
 Our aim here is to spin up the Veros ocean model using the 4° configuration at <https://past2future.org/2026/09/11/ocean-model-spin-up-competition/>. The longer term goal is to find a method to spin up higher resolution models.
 
 We use the method put forward in [Cooper (2017)](#references) and adapted for this problem. Taking advantage of the fact that the velocity equilibrates at a faster rate than the temperature field, the basic method in Cooper (2017) is:
@@ -34,24 +40,46 @@ The competition criterion is met in 63 model days and stays met for at least the
 
 All source code and extra documentation can be found at <https://github.com/Fenwick-Cooper/veros_4deg_spinup>. Clone the repo to use the code.
 
-To run the "Competition spin-up" method run `python competition_spin-up.py`. The output is a Veros restart file `competition.restart.h5` containing the spun-up state.
+To run the "Competition spin-up" method run `python code/competition/competition_spin-up.py`. The output is a Veros restart file `competition.restart.h5` containing the spun-up state.
 
-To run the "Equilibrium spin-up" method run `python equilibrium_spin-up.py`. The output is a Veros restart file `equilibrium.restart.h5` with the state equivalent to an approximately 1000 year Veros integration.
+To run the "Equilibrium spin-up" method run `python code/competition/equilibrium_spin-up.py`. The output is a Veros restart file `equilibrium.restart.h5` with the state equivalent to an approximately 1000 year Veros integration.
+
+## Layout of this branch
+
+| Path | Contents |
+|---|---|
+| `code/` | Source code, in subdirectories by topic (see [`code/README.md`](code/README.md)); `code/paths.py` gives the location of every file read or written. |
+| `code/competition/` | The two competition spin-up scripts, run from the repository root. |
+| `code/archive/` | Exploratory scripts from the competition work, kept as written (see its README). |
+| `Description/competition/` | The submitted documents, final: corrected only if a mistake is found. |
+| `Description/competition/plots/` | Figures for the submitted documents (not committed). |
+| `data/input/` | The competition's input files. |
+| `data/intermediate/`, `data/veros_restart/`, `data/plots/` | Generated files (not committed). |
+
+Only the `.tex` of new documents is committed, not their PDFs. To rebuild a submitted document,
+let LaTeX find the figures in `plots/`:
+
+    cd Description/competition
+    TEXINPUTS=plots//: pdflatex coupled_spinup.tex
+
+The output of the competition work (the 2000-year reference run and the other results) is kept
+in the `data/` directories of the `main` working copy; `data/intermediate/reference_2000yr` and
+`data/veros_restart/reference_2000yr` here may be links to it.
 
 ## Note
 
-Creating the exact sparse matrices specific to each term in an ocean model is labour intensive. However, AI assistants can now automate this step and it is relatively easy to check that a matrix is correct. Once the matrices have been extracted, it is much easier to play around with various time-stepping schemes. We first used Claude to reverse engineer and document the precise Veros integration scheme ([`veros_discretisation.pdf`](Description/veros_discretisation.pdf)). Then after preliminary tests established that the velocity must respond to the temperature during the solve ([`equilibration_experiments.pdf`](Description/equilibration_experiments.pdf)), we applied the technique to Veros (see [`coupled_spinup.pdf`](Description/coupled_spinup.pdf) for a detailed write-up). Finally we tested against basic Anderson acceleration and Newton–Krylov methods ([`method_comparison.pdf`](Description/method_comparison.pdf)).
+Creating the exact sparse matrices specific to each term in an ocean model is labour intensive. However, AI assistants can now automate this step and it is relatively easy to check that a matrix is correct. Once the matrices have been extracted, it is much easier to play around with various time-stepping schemes. We first used Claude to reverse engineer and document the precise Veros integration scheme ([`veros_discretisation.pdf`](Description/competition/veros_discretisation.pdf)). Then after preliminary tests established that the velocity must respond to the temperature during the solve ([`equilibration_experiments.pdf`](Description/competition/equilibration_experiments.pdf)), we applied the technique to Veros (see [`coupled_spinup.pdf`](Description/competition/coupled_spinup.pdf) for a detailed write-up). Finally we tested against basic Anderson acceleration and Newton–Krylov methods ([`method_comparison.pdf`](Description/competition/method_comparison.pdf)).
 
 | File | Description |
 |---|---|
-| [`Description/veros_discretisation.pdf`](Description/veros_discretisation.pdf) | Veros's precise numerical scheme. |
-| [`Description/equilibration_experiments.pdf`](Description/equilibration_experiments.pdf) | Initial experiments. |
-| [`Description/coupled_spinup.pdf`](Description/coupled_spinup.pdf) | Detailed documentation of the method and the results. |
-| [`Description/method_comparison.pdf`](Description/method_comparison.pdf) | Test against Anderson and Newton–Krylov. |
-| [`competition_spin-up.py`](competition_spin-up.py) | Spin up Veros in 63 days. |
-| [`equilibrium_spin-up.py`](equilibrium_spin-up.py) | Spin up Veros close to equilibrium. |
+| [`Description/competition/veros_discretisation.pdf`](Description/competition/veros_discretisation.pdf) | Veros's precise numerical scheme. |
+| [`Description/competition/equilibration_experiments.pdf`](Description/competition/equilibration_experiments.pdf) | Initial experiments. |
+| [`Description/competition/coupled_spinup.pdf`](Description/competition/coupled_spinup.pdf) | Detailed documentation of the method and the results. |
+| [`Description/competition/method_comparison.pdf`](Description/competition/method_comparison.pdf) | Test against Anderson and Newton–Krylov. |
+| [`code/competition/competition_spin-up.py`](code/competition/competition_spin-up.py) | Spin up Veros in 63 days. |
+| [`code/competition/equilibrium_spin-up.py`](code/competition/equilibrium_spin-up.py) | Spin up Veros close to equilibrium. |
 
-The effort involved in all of these tasks was substantially reduced through the use of Claude; however, we directed the work, maintained oversight, understand what we are doing, have read and revised the documents many times and have checked the main results independently. This document was written by a human and checked for errors by Claude.
+The effort involved in all of these tasks was substantially reduced through the use of Claude; however, we directed the work, maintained oversight, understand what we are doing, have read and revised the documents many times and have checked the main results independently.
 
 ## References
 
