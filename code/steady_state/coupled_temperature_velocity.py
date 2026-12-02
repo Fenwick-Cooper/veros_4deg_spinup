@@ -236,6 +236,7 @@ class CoupledProblem:
 def pseudo_time_solve(
     problem, T, T_norm, dt_first=1.0, dt_max=1e5, growth=2.0, max_change=3.0, max_steps=40, tol=1e-8,
     convection=True, log=print, monitor=None, max_accepted=None, max_change_convecting=None, max_elapsed=None,
+    linear_solve=None,
 ):  # fmt: skip
     """
     March the coupled problem towards its steady state with linearly-implicit
@@ -256,6 +257,8 @@ def pseudo_time_solve(
     Stops after max_steps linear solves, after max_accepted accepted steps (if given), once
     the elapsed pseudo-time reaches max_elapsed years (if given), or when the score falls
     below tol.
+    linear_solve(problem, T, R, dt_seconds), if given, replaces the sparse LU solve of
+    (I/dt - J) dT = R: it returns dT on the ocean cells (e.g. matrix_free/coupled_step.py).
     Returns (T, history); history is a list of (elapsed pseudo-time in years, dt, score).
     """
     import scipy.sparse.linalg as spla
@@ -277,9 +280,12 @@ def pseudo_time_solve(
     history = [(elapsed, 0.0, score)]
     log(f"   start              : score {score:.3e}  convecting {n_conv:4d}" + (f"  {monitor(T)}" if monitor else ""))
     for _ in range(max_steps):
-        J = problem.jacobian(T, uvw=uvw, mixing=mixing, dt=dt_year * 360 * 86400.0)
         dT = np.zeros_like(T)
-        dT[oc] = spla.spsolve(J, np.concatenate([-R[oc], np.zeros(J.shape[0] - n_oc)]))[:n_oc]
+        if linear_solve is None:
+            J = problem.jacobian(T, uvw=uvw, mixing=mixing, dt=dt_year * 360 * 86400.0)
+            dT[oc] = spla.spsolve(J, np.concatenate([-R[oc], np.zeros(J.shape[0] - n_oc)]))[:n_oc]
+        else:
+            dT[oc] = linear_solve(problem, T, R, dt_year * 360 * 86400.0)
         change = np.abs(dT).max()
         too_big = not np.isfinite(change) or change > max_change
         if too_big and np.isfinite(change) and max_change_convecting is not None:

@@ -58,6 +58,9 @@ OUT_DIR = os.path.join(INTERMEDIATE_DIR, "from_init")
 EQUILIBRIUM_FILE = T200_FILE  # T_200, from the 2000-year reference run; distances are NaN without it
 THRESHOLD = 1e-5
 BASELINE_DAY = 3714  # day on which conventional Veros first passes the threshold
+# If set, a function restart_file -> linear_solve for ctv.pseudo_time_solve, replacing its
+# sparse LU (code/matrix_free/spinup_matrix_free.py sets it); None: the entry's LU solve.
+LINEAR_SOLVE_FACTORY = None
 
 # The Veros setup must be imported before anything else that imports veros.core (the
 # solver modules below do): it selects the JAX backend, as the conventional runs use.
@@ -148,6 +151,7 @@ def solve(restart_file, n_steps, dt_first, growth, max_change, max_change_convec
         max_change_convecting=max_change_convecting,
         max_steps=30 if years is not None else 3 * n_steps + 6, max_accepted=None if years is not None else n_steps,
         max_elapsed=years, monitor=monitor, log=lambda s: say("  " + s.strip()),
+        linear_solve=LINEAR_SOLVE_FACTORY(restart_file) if LINEAR_SOLVE_FACTORY else None,
     )  # fmt: skip
     return problem, T_steps, wall, history
 
